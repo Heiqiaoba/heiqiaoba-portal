@@ -1,6 +1,17 @@
 import { useState } from 'react';
 import { projects, type Project } from './data/projects';
 
+const THEME_KEY = 'hqb-portal-theme';
+
+/** 首次访问跟随系统偏好，之后记住用户手动选择。 */
+function getInitialTheme(): boolean {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved) return saved === 'dark';
+  } catch { /* 隐私模式下 localStorage 可能不可用 */ }
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+}
+
 function Icon({ name }: { name: Project['icon'] }) {
   const paths: Record<Project['icon'], React.ReactNode> = {
     blog: (
@@ -44,18 +55,23 @@ function ArrowIcon() {
   );
 }
 
+const kindLabels: Record<Project['kind'], string> = {
+  demo: '在线 Demo',
+  source: '开源源码',
+  wip: '施工中',
+};
+
 function ProjectCard({ project, index }: { project: Project; index: number }) {
-  return (
-    <a
-      className={`card card-${project.accent}`}
-      href={project.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      style={{ animationDelay: `${index * 70}ms` }}
-    >
+  // 主内容区：有 href 则整块可点击，否则渲染为静态 div（施工中项目）
+  const main = (
+    <>
       <div className="card-top">
         <span className="card-icon"><Icon name={project.icon} /></span>
-        <span className="card-arrow"><ArrowIcon /></span>
+        {project.href ? (
+          <span className="card-arrow"><ArrowIcon /></span>
+        ) : (
+          <span className={`project-kind project-kind-${project.kind}`}>{kindLabels[project.kind]}</span>
+        )}
       </div>
       <div className="card-body">
         <p className="card-tagline">{project.tagline}</p>
@@ -63,20 +79,47 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <p className="card-desc">{project.description}</p>
       </div>
       <div className="card-footer">
+        {project.href && <span className={`project-kind project-kind-${project.kind}`}>{kindLabels[project.kind]}</span>}
         {project.stack.map((s) => <span className="chip" key={s}>{s}</span>)}
       </div>
-    </a>
+    </>
+  );
+
+  return (
+    <div className={`card card-${project.accent}`} style={{ animationDelay: `${index * 70}ms` }}>
+      {project.href ? (
+        <a className="card-main" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`打开 ${project.name}`}>
+          {main}
+        </a>
+      ) : (
+        <div className="card-main card-static">{main}</div>
+      )}
+      {project.detailUrl && (
+        <a
+          className="card-detail-link"
+          href={project.detailUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          了解详情 <ArrowIcon />
+        </a>
+      )}
+    </div>
   );
 }
 
 function App() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(getInitialTheme);
   const featured = projects.filter((p) => p.featured);
+
+  // 首屏立即应用主题，避免闪白
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
 
   const toggleTheme = () => {
     const next = !dark;
     setDark(next);
     document.documentElement.dataset.theme = next ? 'dark' : 'light';
+    try { localStorage.setItem(THEME_KEY, next ? 'dark' : 'light'); } catch { /* 忽略隐私模式错误 */ }
   };
 
   return (
@@ -149,9 +192,14 @@ function App() {
               我是黑巧巴，一个喜欢把东西做出来、也喜欢把过程写下来的开发者。
               这里收集我的笔记、项目和一些零散的想法。欢迎从任意入口进来逛逛。
             </p>
+            <div className="about-status">
+              <span className="status-dot" aria-hidden="true" />
+              目前在做：个人博客、员工管理系统与服务监控
+            </div>
             <div className="about-links">
               <a href="https://heiqiaoba-personal-site.a634086776.workers.dev/" target="_blank" rel="noopener noreferrer">阅读博客 →</a>
               <a href="https://github.com/Heiqiaoba" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://heiqiaoba-personal-site.a634086776.workers.dev/about" target="_blank" rel="noopener noreferrer">更多关于我 →</a>
             </div>
           </div>
         </section>

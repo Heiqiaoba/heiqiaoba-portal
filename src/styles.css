@@ -120,6 +120,8 @@ a { text-decoration: none; color: inherit; }
   transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
   overflow: hidden; animation: rise 0.5s ease both;
 }
+.card-main { display: flex; flex-direction: column; flex: 1; }
+.card-static { cursor: default; }
 .card::before {
   content: ''; position: absolute; inset: 0 0 auto; height: 3px; opacity: 0.9;
   background: var(--accent, linear-gradient(90deg, var(--brand-1), var(--brand-2)));
@@ -153,6 +155,28 @@ a { text-decoration: none; color: inherit; }
 .card-footer { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .chip { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--text-soft); background: color-mix(in srgb, var(--text) 6%, transparent); }
 
+/* 项目类型标识：在线 Demo / 源码 / 施工中 */
+.project-kind {
+  display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.2px; white-space: nowrap;
+}
+.project-kind-demo   { color: #047857; background: #d1fae5; }
+.project-kind-source { color: #0369a1; background: #e0f2fe; }
+.project-kind-wip    { color: #b45309; background: #fef3c7; }
+:root[data-theme='dark'] .project-kind-demo   { color: #6ee7b7; background: rgba(16,185,129,0.16); }
+:root[data-theme='dark'] .project-kind-source { color: #7dd3fc; background: rgba(14,165,233,0.16); }
+:root[data-theme='dark'] .project-kind-wip    { color: #fcd34d; background: rgba(245,158,11,0.16); }
+
+/* 文章详情入口 */
+.card-detail-link {
+  display: inline-flex; align-items: center; align-self: flex-start; gap: 4px;
+  margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);
+  font-size: 12px; font-weight: 700; color: var(--brand-1);
+  transition: gap 0.2s, opacity 0.2s;
+}
+.card-detail-link:hover { gap: 9px; opacity: 0.8; }
+.card-detail-link svg { width: 13px; height: 13px; }
+
 /* ---------- About ---------- */
 .about { max-width: 1120px; width: 100%; margin: 0 auto; padding: 40px 24px 70px; }
 .about-card {
@@ -161,8 +185,18 @@ a { text-decoration: none; color: inherit; }
   border: 1px solid var(--border);
 }
 .about-card .section-kicker, .about-card .section-title { text-align: center; }
-.about-text { max-width: 560px; margin: 16px auto 24px; font-size: 15px; line-height: 1.9; color: var(--text-soft); }
-.about-links { display: flex; gap: 22px; justify-content: center; font-size: 14px; font-weight: 700; color: var(--brand-1); }
+.about-text { max-width: 560px; margin: 16px auto 20px; font-size: 15px; line-height: 1.9; color: var(--text-soft); }
+.about-status {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px;
+  padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--text-soft);
+  background: color-mix(in srgb, var(--brand-1) 7%, transparent);
+  border: 1px solid var(--border);
+}
+.status-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+.about-links { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; font-size: 14px; font-weight: 700; color: var(--brand-1); }
 .about-links a:hover { text-decoration: underline; }
 
 /* ---------- Footer ---------- */
@@ -183,4 +217,10 @@ a { text-decoration: none; color: inherit; }
   .desktop-only { display: none; }
   .about-card { padding: 28px 20px; }
   .section-title { font-size: 26px; }
+  .about-links { gap: 14px; }
+}
+
+/* 尊重系统「减少动态效果」偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
