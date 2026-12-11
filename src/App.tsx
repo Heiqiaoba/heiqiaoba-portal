@@ -124,6 +124,7 @@ function App() {
 
   return (
     <div className="app">
+      <a className="skip-link" href="#top">跳转到主要内容</a>
       <header className="site-header">
         <a className="brand" href="#top">
           <span className="brand-mark">H</span>
@@ -138,7 +139,7 @@ function App() {
         </nav>
       </header>
 
-      <main id="top">
+      <main id="top" tabIndex={-1}>
         <section className="hero">
           <div className="hero-glow" aria-hidden="true" />
           <div className="hero-inner">
@@ -194,7 +195,7 @@ function App() {
             </p>
             <div className="about-status">
               <span className="status-dot" aria-hidden="true" />
-              目前在做：个人博客、员工管理系统与服务监控
+              <span className="sr-only">当前状态：</span>目前在做：个人博客、员工管理系统与服务监控
             </div>
             <div className="about-links">
               <a href="https://heiqiaoba-personal-site.a634086776.workers.dev/" target="_blank" rel="noopener noreferrer">阅读博客 →</a>

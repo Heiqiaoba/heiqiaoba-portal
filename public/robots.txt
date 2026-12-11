@@ -1,0 +1,6 @@
+# 作品集门户：允许收录，指向站点地图
+# Portfolio portal: allow indexing, point to sitemap
+User-agent: *
+Allow: /
+
+Sitemap: https://heiqiaoba-portal.a634086776.workers.dev/sitemap.xml
