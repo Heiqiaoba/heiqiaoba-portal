@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { projects, type Project } from './data/projects';
 import { useI18n, type DictKey } from './i18n';
+import { openMail } from './lib/contact';
 
 const THEME_KEY = 'hqb-portal-theme';
 
@@ -202,10 +203,26 @@ function App() {
               <span className="status-dot" aria-hidden="true" />
               <span className="sr-only">{t('about.status.label')}</span>{t('about.status.text')}
             </div>
-            <div className="about-links">
-              <a href="https://heiqiaoba-personal-site.a634086776.workers.dev/" target="_blank" rel="noopener noreferrer">{t('about.link.blog')} →</a>
-              <a href="https://github.com/Heiqiaoba" target="_blank" rel="noopener noreferrer">{t('about.link.github')} ↗</a>
-              <a href="https://heiqiaoba-personal-site.a634086776.workers.dev/about" target="_blank" rel="noopener noreferrer">{t('about.link.more')} →</a>
+            <div className="about-contact">
+              <span className="about-contact-label">{t('about.contact')}</span>
+              <div className="about-links">
+                <button className="contact-link" onClick={openMail} title={t('about.email')}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m2 6 10 7 10-7" /></svg>
+                  <span>{t('about.email')}</span>
+                </button>
+                <a href="https://github.com/Heiqiaoba" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.8A5.2 5.2 0 0 0 19.1 3 4.8 4.8 0 0 0 19 0S17.8-.4 15 2a13.4 13.4 0 0 0-7 0C5.2-.4 4 0 4 0a4.8 4.8 0 0 0-.1 3A5.2 5.2 0 0 0 2.7 7.7c0 5.3 3.2 6.5 6.2 6.8A3.4 3.4 0 0 0 8 17v4" /></svg>
+                  <span>{t('about.link.github')}</span>
+                </a>
+                <a href="https://heiqiaoba-personal-site.a634086776.workers.dev/" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+                  <span>{t('about.link.blog')}</span>
+                </a>
+                <a href="https://heiqiaoba-personal-site.a634086776.workers.dev/about" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg>
+                  <span>{t('about.link.more')}</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
