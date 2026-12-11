@@ -99,7 +99,7 @@ function App() {
         <section className="hero">
           <div className="hero-glow" aria-hidden="true" />
           <div className="hero-inner">
-            <span className="hero-badge">✦ &nbsp; 个人项目门户</span>
+            <span className="hero-badge">✦ &nbsp; 我的作品集</span>
             <h1 className="hero-title">
               你好，我是 <span className="gradient-text">HeiQiaoBa</span>
               <br />把想法做成一个个<span className="gradient-text">作品</span>
@@ -158,7 +158,7 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <span>© 2026 HeiQiaoBa · 项目门户</span>
+        <span>© 2026 HeiQiaoBa · 作品集</span>
         <span>Built with React + Vite, deployed on Cloudflare Workers</span>
       </footer>
     </div>
