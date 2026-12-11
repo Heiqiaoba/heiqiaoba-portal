@@ -1,0 +1,140 @@
+/**
+ * 轻量 i18n：不引入额外依赖，用上下文提供 t() / pick() 与语言切换。
+ * 语言持久化到 localStorage，首次访问按浏览器语言自动选择，与博客/EMS 保持一致。
+ */
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+
+export type Lang = 'zh' | 'en';
+/** 项目等数据中需要双语的字段统一用这个结构，集中维护在 data/projects.ts。 */
+export type Localized = { zh: string; en: string };
+
+const dict = {
+  zh: {
+    'skip': '跳转到主要内容',
+    'nav.projects': '项目',
+    'nav.about': '关于',
+    'theme.toggle': '切换主题',
+    'lang.switch': 'EN',
+    'hero.badge': '我的作品集',
+    'hero.greeting': '你好，我是',
+    'hero.title2': '把想法做成一个个',
+    'hero.title2.accent': '作品',
+    'hero.sub1': '这里汇集了我的个人项目 —— 博客、员工管理系统、服务监控与开发脚手架。',
+    'hero.sub2': '点开卡片即可前往，一站抵达。',
+    'hero.browse': '浏览项目',
+    'featured.kicker': '精选项目 · FEATURED',
+    'featured.title': '正在做的',
+    'featured.note': '精选的两个主力项目',
+    'all.kicker': '全部项目 · ALL',
+    'all.title': '项目一览',
+    'all.note': '{n} 个项目',
+    'about.kicker': '关于 · ABOUT',
+    'about.title': '关于我',
+    'about.text': '我是黑巧巴，一个喜欢把东西做出来、也喜欢把过程写下来的开发者。这里收集我的笔记、项目和一些零散的想法。欢迎从任意入口进来逛逛。',
+    'about.status.label': '当前状态：',
+    'about.status.text': '目前在做：个人博客、员工管理系统与服务监控',
+    'about.link.blog': '阅读博客',
+    'about.link.github': 'GitHub',
+    'about.link.more': '更多关于我',
+    'footer.rights': '© 2026 HeiQiaoBa · 作品集',
+    'footer.built': '基于 React + Vite 构建，部署于 Cloudflare Workers',
+    'kind.demo': '在线 Demo',
+    'kind.source': '开源源码',
+    'kind.wip': '施工中',
+    'detail': '了解详情',
+    'card.open': '打开 {name}',
+  },
+  en: {
+    'skip': 'Skip to main content',
+    'nav.projects': 'Projects',
+    'nav.about': 'About',
+    'theme.toggle': 'Toggle theme',
+    'lang.switch': '中文',
+    'hero.badge': 'My Portfolio',
+    'hero.greeting': "Hi, I'm",
+    'hero.title2': 'Turning ideas into ',
+    'hero.title2.accent': 'works',
+    'hero.sub1': 'A collection of my personal projects — a blog, an employee management system, a status monitor, and dev scaffolds.',
+    'hero.sub2': 'Click a card to visit — everything in one place.',
+    'hero.browse': 'Browse projects',
+    'featured.kicker': 'FEATURED',
+    'featured.title': "What I'm building",
+    'featured.note': 'Two flagship projects',
+    'all.kicker': 'ALL PROJECTS',
+    'all.title': 'All projects',
+    'all.note': '{n} projects',
+    'about.kicker': 'ABOUT',
+    'about.title': 'About me',
+    'about.text': "I'm HeiQiaoBa, a developer who loves building things and writing about the process. This is where I collect my notes, projects, and scattered ideas. Come in from any entrance and take a look around.",
+    'about.status.label': 'Currently: ',
+    'about.status.text': 'Working on: personal blog, employee management system, and service monitoring',
+    'about.link.blog': 'Read the blog',
+    'about.link.github': 'GitHub',
+    'about.link.more': 'More about me',
+    'footer.rights': '© 2026 HeiQiaoBa · Portfolio',
+    'footer.built': 'Built with React + Vite, deployed on Cloudflare Workers',
+    'kind.demo': 'Live Demo',
+    'kind.source': 'Source code',
+    'kind.wip': 'In progress',
+    'detail': 'Learn more',
+    'card.open': 'Open {name}',
+  },
+} as const;
+
+export type DictKey = keyof (typeof dict)['zh'];
+
+type I18nValue = {
+  lang: Lang;
+  setLang: (lang: Lang) => void;
+  toggleLang: () => void;
+  /** 取界面文案，支持 {var} 占位符替换。 */
+  t: (key: DictKey, vars?: Record<string, string>) => string;
+  /** 取双语数据字段（项目名/描述等）。 */
+  pick: (value: Localized) => string;
+};
+
+const LangContext = createContext<I18nValue | null>(null);
+const STORAGE_KEY = 'hqb-portal-lang';
+
+function detectInitialLang(): Lang {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === 'zh' || stored === 'en') return stored;
+  } catch {
+    // 隐私模式下 localStorage 不可用，忽略
+  }
+  return navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+}
+
+export function LangProvider({ children }: { children: ReactNode }) {
+  const [lang, setLang] = useState<Lang>(detectInitialLang);
+
+  useEffect(() => {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      // 忽略写入失败
+    }
+  }, [lang]);
+
+  const value = useMemo<I18nValue>(() => ({
+    lang,
+    setLang,
+    toggleLang: () => setLang((l) => (l === 'zh' ? 'en' : 'zh')),
+    t: (key, vars) => {
+      let text: string = dict[lang][key] ?? key;
+      if (vars) for (const [k, v] of Object.entries(vars)) text = text.replace(`{${k}}`, v);
+      return text;
+    },
+    pick: (localized) => localized[lang],
+  }), [lang]);
+
+  return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
+}
+
+export function useI18n(): I18nValue {
+  const ctx = useContext(LangContext);
+  if (!ctx) throw new Error('useI18n must be used within LangProvider');
+  return ctx;
+}

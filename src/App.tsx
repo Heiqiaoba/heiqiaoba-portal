@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { projects, type Project } from './data/projects';
+import { useI18n, type DictKey } from './i18n';
 
 const THEME_KEY = 'hqb-portal-theme';
 
@@ -55,13 +56,16 @@ function ArrowIcon() {
   );
 }
 
-const kindLabels: Record<Project['kind'], string> = {
-  demo: '在线 Demo',
-  source: '开源源码',
-  wip: '施工中',
+const kindKeys: Record<Project['kind'], DictKey> = {
+  demo: 'kind.demo',
+  source: 'kind.source',
+  wip: 'kind.wip',
 };
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const { t, pick } = useI18n();
+  const kindLabel = t(kindKeys[project.kind]);
+  const name = pick(project.name);
   // 主内容区：有 href 则整块可点击，否则渲染为静态 div（施工中项目）
   const main = (
     <>
@@ -70,16 +74,16 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         {project.href ? (
           <span className="card-arrow"><ArrowIcon /></span>
         ) : (
-          <span className={`project-kind project-kind-${project.kind}`}>{kindLabels[project.kind]}</span>
+          <span className={`project-kind project-kind-${project.kind}`}>{kindLabel}</span>
         )}
       </div>
       <div className="card-body">
-        <p className="card-tagline">{project.tagline}</p>
-        <h3 className="card-title">{project.name}</h3>
-        <p className="card-desc">{project.description}</p>
+        <p className="card-tagline">{pick(project.tagline)}</p>
+        <h3 className="card-title">{name}</h3>
+        <p className="card-desc">{pick(project.description)}</p>
       </div>
       <div className="card-footer">
-        {project.href && <span className={`project-kind project-kind-${project.kind}`}>{kindLabels[project.kind]}</span>}
+        {project.href && <span className={`project-kind project-kind-${project.kind}`}>{kindLabel}</span>}
         {project.stack.map((s) => <span className="chip" key={s}>{s}</span>)}
       </div>
     </>
@@ -88,7 +92,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <div className={`card card-${project.accent}`} style={{ animationDelay: `${index * 70}ms` }}>
       {project.href ? (
-        <a className="card-main" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`打开 ${project.name}`}>
+        <a className="card-main" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={t('card.open', { name })}>
           {main}
         </a>
       ) : (
@@ -101,7 +105,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          了解详情 <ArrowIcon />
+          {t('detail')} <ArrowIcon />
         </a>
       )}
     </div>
@@ -110,6 +114,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
 function App() {
   const [dark, setDark] = useState(getInitialTheme);
+  const { t, toggleLang } = useI18n();
   const featured = projects.filter((p) => p.featured);
 
   // 首屏立即应用主题，避免闪白
@@ -124,16 +129,19 @@ function App() {
 
   return (
     <div className="app">
-      <a className="skip-link" href="#top">跳转到主要内容</a>
+      <a className="skip-link" href="#top">{t('skip')}</a>
       <header className="site-header">
         <a className="brand" href="#top">
           <span className="brand-mark">H</span>
           <span className="brand-text">HeiQiaoBa<span className="brand-dot">.</span></span>
         </a>
         <nav className="site-nav">
-          <a href="#projects">项目</a>
-          <a href="#about">关于</a>
-          <button className="theme-toggle" onClick={toggleTheme} aria-label="切换主题" title="切换主题">
+          <a href="#projects">{t('nav.projects')}</a>
+          <a href="#about">{t('nav.about')}</a>
+          <button className="lang-toggle" onClick={toggleLang} aria-label="Switch language" title="Switch language">
+            {t('lang.switch')}
+          </button>
+          <button className="theme-toggle" onClick={toggleTheme} aria-label={t('theme.toggle')} title={t('theme.toggle')}>
             {dark ? '☀' : '☾'}
           </button>
         </nav>
@@ -143,17 +151,17 @@ function App() {
         <section className="hero">
           <div className="hero-glow" aria-hidden="true" />
           <div className="hero-inner">
-            <span className="hero-badge">✦ &nbsp; 我的作品集</span>
+            <span className="hero-badge">✦ &nbsp; {t('hero.badge')}</span>
             <h1 className="hero-title">
-              你好，我是 <span className="gradient-text">HeiQiaoBa</span>
-              <br />把想法做成一个个<span className="gradient-text">作品</span>
+              {t('hero.greeting')} <span className="gradient-text">HeiQiaoBa</span>
+              <br />{t('hero.title2')}<span className="gradient-text">{t('hero.title2.accent')}</span>
             </h1>
             <p className="hero-sub">
-              这里汇集了我的个人项目 —— 博客、员工管理系统、服务监控与开发脚手架。
-              <br className="desktop-only" />点开卡片即可前往，一站抵达。
+              {t('hero.sub1')}
+              <br className="desktop-only" />{t('hero.sub2')}
             </p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href="#projects">浏览项目 <span>→</span></a>
+              <a className="btn btn-primary" href="#projects">{t('hero.browse')} <span>→</span></a>
               <a className="btn btn-ghost" href="https://github.com/Heiqiaoba" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
@@ -162,10 +170,10 @@ function App() {
         <section className="featured" id="projects">
           <div className="section-head">
             <div>
-              <p className="section-kicker">精选项目 · FEATURED</p>
-              <h2 className="section-title">正在做的</h2>
+              <p className="section-kicker">{t('featured.kicker')}</p>
+              <h2 className="section-title">{t('featured.title')}</h2>
             </div>
-            <p className="section-note">精选的两个主力项目</p>
+            <p className="section-note">{t('featured.note')}</p>
           </div>
           <div className="featured-grid">
             {featured.map((p, i) => <ProjectCard key={p.id} project={p} index={i} />)}
@@ -175,10 +183,10 @@ function App() {
         <section className="all-projects">
           <div className="section-head">
             <div>
-              <p className="section-kicker">全部项目 · ALL</p>
-              <h2 className="section-title">项目一览</h2>
+              <p className="section-kicker">{t('all.kicker')}</p>
+              <h2 className="section-title">{t('all.title')}</h2>
             </div>
-            <p className="section-note">{projects.length} 个项目</p>
+            <p className="section-note">{t('all.note', { n: String(projects.length) })}</p>
           </div>
           <div className="project-grid">
             {projects.map((p, i) => <ProjectCard key={p.id} project={p} index={i} />)}
@@ -187,28 +195,25 @@ function App() {
 
         <section className="about" id="about">
           <div className="about-card">
-            <p className="section-kicker">关于 · ABOUT</p>
-            <h2 className="section-title">关于我</h2>
-            <p className="about-text">
-              我是黑巧巴，一个喜欢把东西做出来、也喜欢把过程写下来的开发者。
-              这里收集我的笔记、项目和一些零散的想法。欢迎从任意入口进来逛逛。
-            </p>
+            <p className="section-kicker">{t('about.kicker')}</p>
+            <h2 className="section-title">{t('about.title')}</h2>
+            <p className="about-text">{t('about.text')}</p>
             <div className="about-status">
               <span className="status-dot" aria-hidden="true" />
-              <span className="sr-only">当前状态：</span>目前在做：个人博客、员工管理系统与服务监控
+              <span className="sr-only">{t('about.status.label')}</span>{t('about.status.text')}
             </div>
             <div className="about-links">
-              <a href="https://heiqiaoba-personal-site.a634086776.workers.dev/" target="_blank" rel="noopener noreferrer">阅读博客 →</a>
-              <a href="https://github.com/Heiqiaoba" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href="https://heiqiaoba-personal-site.a634086776.workers.dev/about" target="_blank" rel="noopener noreferrer">更多关于我 →</a>
+              <a href="https://heiqiaoba-personal-site.a634086776.workers.dev/" target="_blank" rel="noopener noreferrer">{t('about.link.blog')} →</a>
+              <a href="https://github.com/Heiqiaoba" target="_blank" rel="noopener noreferrer">{t('about.link.github')} ↗</a>
+              <a href="https://heiqiaoba-personal-site.a634086776.workers.dev/about" target="_blank" rel="noopener noreferrer">{t('about.link.more')} →</a>
             </div>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
-        <span>© 2026 HeiQiaoBa · 作品集</span>
-        <span>Built with React + Vite, deployed on Cloudflare Workers</span>
+        <span>{t('footer.rights')}</span>
+        <span>{t('footer.built')}</span>
       </footer>
     </div>
   );
