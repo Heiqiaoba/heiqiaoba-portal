@@ -149,7 +149,6 @@ a:focus-visible, button:focus-visible {
   overflow: hidden; animation: rise 0.5s ease both;
 }
 .card-main { display: flex; flex-direction: column; flex: 1; }
-.card-static { cursor: default; }
 .card::before {
   content: ''; position: absolute; inset: 0 0 auto; height: 3px; opacity: 0.9;
   background: var(--accent, linear-gradient(90deg, var(--brand-1), var(--brand-2)));
@@ -190,10 +189,8 @@ a:focus-visible, button:focus-visible {
 }
 .project-kind-demo   { color: #047857; background: #d1fae5; }
 .project-kind-source { color: #0369a1; background: #e0f2fe; }
-.project-kind-wip    { color: #b45309; background: #fef3c7; }
 :root[data-theme='dark'] .project-kind-demo   { color: #6ee7b7; background: rgba(16,185,129,0.16); }
 :root[data-theme='dark'] .project-kind-source { color: #7dd3fc; background: rgba(14,165,233,0.16); }
-:root[data-theme='dark'] .project-kind-wip    { color: #fcd34d; background: rgba(245,158,11,0.16); }
 
 /* 文章详情入口 */
 .card-detail-link {
@@ -253,11 +250,26 @@ a:focus-visible, button:focus-visible {
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
+/* ---------- Error fallback ---------- */
+.error-fallback {
+  max-width: 640px; margin: 12vh auto; padding: 32px 24px; text-align: center;
+  color: var(--text); font-family: inherit;
+}
+.error-fallback h1 { font-size: 26px; margin-bottom: 12px; }
+.error-fallback p { color: var(--text-soft); line-height: 1.7; margin-bottom: 18px; }
+.error-fallback ul { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.error-fallback a { color: var(--brand-1); text-decoration: underline; }
+.error-fallback button {
+  padding: 10px 20px; border-radius: 999px; cursor: pointer; font-weight: 700;
+  border: 1px solid var(--brand-1); background: var(--brand-1); color: #fff;
+}
+
 @media (max-width: 720px) {
   .hero { padding: 64px 20px 56px; }
   .featured-grid, .project-grid { grid-template-columns: 1fr; }
-  .site-nav { gap: 14px; }
-  .site-nav a:nth-child(2) { display: none; }
+  .site-header { padding: 14px 16px; }
+  .site-nav { gap: 12px; font-size: 13px; }
+  .brand-text { font-size: 16px; }
   .desktop-only { display: none; }
   .about-card { padding: 28px 20px; }
   .section-title { font-size: 26px; }

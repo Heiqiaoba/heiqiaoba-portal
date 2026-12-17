@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { projects, type Project } from './data/projects';
 import { useI18n, type DictKey } from './i18n';
 import { openMail } from './lib/contact';
+import { BLOG_URL } from './lib/sites';
 
 const THEME_KEY = 'hqb-portal-theme';
 
@@ -29,12 +30,6 @@ function Icon({ name }: { name: Project['icon'] }) {
         <path d="M3 12h18" />
       </>
     ),
-    status: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <path d="m8.5 12 2.5 2.5 4.5-5" />
-      </>
-    ),
     spark: (
       <>
         <path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" />
@@ -60,23 +55,18 @@ function ArrowIcon() {
 const kindKeys: Record<Project['kind'], DictKey> = {
   demo: 'kind.demo',
   source: 'kind.source',
-  wip: 'kind.wip',
 };
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { t, pick } = useI18n();
   const kindLabel = t(kindKeys[project.kind]);
   const name = pick(project.name);
-  // 主内容区：有 href 则整块可点击，否则渲染为静态 div（施工中项目）
+  // 整块卡片可点击（所有展示项目都有真实 href）
   const main = (
     <>
       <div className="card-top">
         <span className="card-icon"><Icon name={project.icon} /></span>
-        {project.href ? (
-          <span className="card-arrow"><ArrowIcon /></span>
-        ) : (
-          <span className={`project-kind project-kind-${project.kind}`}>{kindLabel}</span>
-        )}
+        <span className="card-arrow"><ArrowIcon /></span>
       </div>
       <div className="card-body">
         <p className="card-tagline">{pick(project.tagline)}</p>
@@ -84,7 +74,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <p className="card-desc">{pick(project.description)}</p>
       </div>
       <div className="card-footer">
-        {project.href && <span className={`project-kind project-kind-${project.kind}`}>{kindLabel}</span>}
+        <span className={`project-kind project-kind-${project.kind}`}>{kindLabel}</span>
         {project.stack.map((s) => <span className="chip" key={s}>{s}</span>)}
       </div>
     </>
@@ -92,13 +82,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
   return (
     <div className={`card card-${project.accent}`} style={{ animationDelay: `${index * 70}ms` }}>
-      {project.href ? (
-        <a className="card-main" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={t('card.open', { name })}>
-          {main}
-        </a>
-      ) : (
-        <div className="card-main card-static">{main}</div>
-      )}
+      <a className="card-main" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={t('card.open', { name })}>
+        {main}
+      </a>
       {project.detailUrl && (
         <a
           className="card-detail-link"
@@ -117,6 +103,7 @@ function App() {
   const [dark, setDark] = useState(getInitialTheme);
   const { t, toggleLang } = useI18n();
   const featured = projects.filter((p) => p.featured);
+  const rest = projects.filter((p) => !p.featured);
 
   // 首屏立即应用主题，避免闪白
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -187,10 +174,10 @@ function App() {
               <p className="section-kicker">{t('all.kicker')}</p>
               <h2 className="section-title">{t('all.title')}</h2>
             </div>
-            <p className="section-note">{t('all.note', { n: String(projects.length) })}</p>
+            <p className="section-note">{t('all.note', { n: String(rest.length) })}</p>
           </div>
           <div className="project-grid">
-            {projects.map((p, i) => <ProjectCard key={p.id} project={p} index={i} />)}
+            {rest.map((p, i) => <ProjectCard key={p.id} project={p} index={i} />)}
           </div>
         </section>
 
@@ -214,11 +201,11 @@ function App() {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.8A5.2 5.2 0 0 0 19.1 3 4.8 4.8 0 0 0 19 0S17.8-.4 15 2a13.4 13.4 0 0 0-7 0C5.2-.4 4 0 4 0a4.8 4.8 0 0 0-.1 3A5.2 5.2 0 0 0 2.7 7.7c0 5.3 3.2 6.5 6.2 6.8A3.4 3.4 0 0 0 8 17v4" /></svg>
                   <span>{t('about.link.github')}</span>
                 </a>
-                <a href="https://heiqiaoba-personal-site.a634086776.workers.dev/" target="_blank" rel="noopener noreferrer">
+                <a href={BLOG_URL} target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
                   <span>{t('about.link.blog')}</span>
                 </a>
-                <a href="https://heiqiaoba-personal-site.a634086776.workers.dev/about" target="_blank" rel="noopener noreferrer">
+                <a href={`${BLOG_URL}/about`} target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg>
                   <span>{t('about.link.more')}</span>
                 </a>

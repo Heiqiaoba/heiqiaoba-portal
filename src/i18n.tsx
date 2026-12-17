@@ -8,6 +8,15 @@ export type Lang = 'zh' | 'en';
 /** 项目等数据中需要双语的字段统一用这个结构，集中维护在 data/projects.ts。 */
 export type Localized = { zh: string; en: string };
 
+/** 页脚版权年份：从当前日期派生，避免硬编码过期。 */
+export const CURRENT_YEAR = new Date().getFullYear();
+
+/** 当前在做的事情：一处维护，中英文案共用同一事实。 */
+export const STATUS_WORK = {
+  zh: '个人博客、员工管理系统与开发脚手架',
+  en: 'personal blog, employee management system, and dev scaffolds',
+} as const;
+
 const dict = {
   zh: {
     'skip': '跳转到主要内容',
@@ -19,7 +28,7 @@ const dict = {
     'hero.greeting': '你好，我是',
     'hero.title2': '把想法做成一个个',
     'hero.title2.accent': '作品',
-    'hero.sub1': '这里汇集了我的个人项目 —— 博客、员工管理系统、服务监控与开发脚手架。',
+    'hero.sub1': '这里汇集了我的个人项目 —— 博客、员工管理系统与开发脚手架。',
     'hero.sub2': '点开卡片即可前往，一站抵达。',
     'hero.browse': '浏览项目',
     'featured.kicker': '精选项目 · FEATURED',
@@ -32,17 +41,16 @@ const dict = {
     'about.title': '关于我',
     'about.text': '我是黑巧巴，一个喜欢把东西做出来、也喜欢把过程写下来的开发者。这里收集我的笔记、项目和一些零散的想法。欢迎从任意入口进来逛逛。',
     'about.status.label': '当前状态：',
-    'about.status.text': '目前在做：个人博客、员工管理系统与服务监控',
+    'about.status.text': `目前在做：${STATUS_WORK.zh}`,
     'about.contact': '联系方式',
     'about.email': '发邮件给我',
     'about.link.blog': '阅读博客',
     'about.link.github': 'GitHub',
     'about.link.more': '更多关于我',
-    'footer.rights': '© 2026 HeiQiaoBa · 作品集',
+    'footer.rights': `© ${CURRENT_YEAR} HeiQiaoBa · 作品集`,
     'footer.built': '基于 React + Vite 构建，部署于 Cloudflare Workers',
     'kind.demo': '在线 Demo',
     'kind.source': '开源源码',
-    'kind.wip': '施工中',
     'detail': '了解详情',
     'card.open': '打开 {name}',
   },
@@ -56,7 +64,7 @@ const dict = {
     'hero.greeting': "Hi, I'm",
     'hero.title2': 'Turning ideas into ',
     'hero.title2.accent': 'works',
-    'hero.sub1': 'A collection of my personal projects — a blog, an employee management system, a status monitor, and dev scaffolds.',
+    'hero.sub1': 'A collection of my personal projects — a blog, an employee management system, and dev scaffolds.',
     'hero.sub2': 'Click a card to visit — everything in one place.',
     'hero.browse': 'Browse projects',
     'featured.kicker': 'FEATURED',
@@ -69,17 +77,16 @@ const dict = {
     'about.title': 'About me',
     'about.text': "I'm HeiQiaoBa, a developer who loves building things and writing about the process. This is where I collect my notes, projects, and scattered ideas. Come in from any entrance and take a look around.",
     'about.status.label': 'Currently: ',
-    'about.status.text': 'Working on: personal blog, employee management system, and service monitoring',
+    'about.status.text': `Working on: ${STATUS_WORK.en}`,
     'about.contact': 'Contact',
     'about.email': 'Send me an email',
     'about.link.blog': 'Read the blog',
     'about.link.github': 'GitHub',
     'about.link.more': 'More about me',
-    'footer.rights': '© 2026 HeiQiaoBa · Portfolio',
+    'footer.rights': `© ${CURRENT_YEAR} HeiQiaoBa · Portfolio`,
     'footer.built': 'Built with React + Vite, deployed on Cloudflare Workers',
     'kind.demo': 'Live Demo',
     'kind.source': 'Source code',
-    'kind.wip': 'In progress',
     'detail': 'Learn more',
     'card.open': 'Open {name}',
   },

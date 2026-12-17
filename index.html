@@ -3,14 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="HeiQiaoBa 的作品集 —— 博客、EMS、状态页，一站抵达。" />
+    <meta name="description" content="HeiQiaoBa 的作品集 —— 博客、EMS 与开发脚手架，一站抵达。" />
     <meta name="theme-color" content="#6366f1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://heiqiaoba-portal.a634086776.workers.dev/" />
 
     <!-- Open Graph / 社交分享卡片 -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="HeiQiaoBa · 作品集" />
-    <meta property="og:description" content="博客、员工管理系统、服务监控与开发脚手架，一站抵达。" />
+    <meta property="og:description" content="博客、员工管理系统与开发脚手架，一站抵达。" />
     <meta property="og:image" content="https://heiqiaoba-portal.a634086776.workers.dev/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -18,17 +19,41 @@
     <meta property="og:url" content="https://heiqiaoba-portal.a634086776.workers.dev/" />
     <meta property="og:site_name" content="HeiQiaoBa" />
     <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
 
     <!-- Twitter / X 卡片 -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="HeiQiaoBa · 作品集" />
-    <meta name="twitter:description" content="博客、员工管理系统、服务监控与开发脚手架，一站抵达。" />
+    <meta name="twitter:description" content="博客、员工管理系统与开发脚手架，一站抵达。" />
     <meta name="twitter:image" content="https://heiqiaoba-portal.a634086776.workers.dev/og.png" />
 
     <title>HeiQiaoBa · 作品集</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- 无 JS / 爬虫可见的静态回退：React 挂载后会整体替换这段内容 -->
+      <header>
+        <a href="#projects">项目</a>
+        <a href="#about">关于</a>
+      </header>
+      <main>
+        <h1>HeiQiaoBa · 作品集</h1>
+        <p>你好，我是 HeiQiaoBa，把我做的项目集中展示在这里：博客、员工管理系统与开发脚手架，一站抵达。</p>
+        <section id="projects">
+          <h2>项目一览</h2>
+          <ul>
+            <li><a href="https://heiqiaoba-personal-site.a634086776.workers.dev/">黑巧巴笔记（个人博客）</a></li>
+            <li><a href="https://heiqiaoba-ems.a634086776.workers.dev/">HeiQiaoBa EMS（员工管理系统）</a></li>
+            <li><a href="https://github.com/Heiqiaoba/fullstack-template">全栈开发脚手架（源码）</a></li>
+          </ul>
+        </section>
+        <section id="about">
+          <h2>关于我</h2>
+          <p>我是黑巧巴，一个喜欢把东西做出来、也喜欢把过程写下来的开发者。这里收集我的笔记、项目和一些零散的想法。</p>
+        </section>
+      </main>
+      <footer>© HeiQiaoBa · 作品集 · 基于 React + Vite 构建，部署于 Cloudflare Workers</footer>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

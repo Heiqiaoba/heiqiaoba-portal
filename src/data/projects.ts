@@ -1,4 +1,5 @@
 import type { Localized } from '../i18n';
+import { BLOG_URL, EMS_URL } from '../lib/sites';
 
 export type Project = {
   id: string;
@@ -6,17 +7,17 @@ export type Project = {
   tagline: Localized;
   description: Localized;
   stack: string[];
-  href?: string; // 没有 href 的项目渲染为不可点击卡片（如施工中）
-  kind: 'demo' | 'source' | 'wip'; // 在线 Demo / 源码仓库 / 施工中
+  href: string; // 真实可访问的线上地址，不留死链
+  kind: 'demo' | 'source'; // 在线 Demo / 源码仓库
   detailUrl?: string; // 介绍文章链接，卡片上显示「了解详情」
   featured?: boolean;
   accent: 'amber' | 'indigo' | 'emerald' | 'sky';
-  icon: 'blog' | 'ems' | 'status' | 'spark';
+  icon: 'blog' | 'ems' | 'spark';
 };
 
 /**
  * 门户里展示的所有个人项目。文案统一为中英双语（Localized），由 i18n 的 pick() 按当前语言取值。
- * 地址集中在这里管理：已上线的用真实 URL，未上线的项目用 kind: 'wip' 且不填 href。
+ * 地址集中在这里管理：所有展示的项目都必须带真实可用的 href，不留死链。
  * 不想展示的项目把 featured 去掉或直接删掉这条即可。
  */
 export const projects: Project[] = [
@@ -25,13 +26,13 @@ export const projects: Project[] = [
     name: { zh: '黑巧巴笔记', en: 'HeiQiaoBa Notes' },
     tagline: { zh: 'HeiQiaoBa Notes', en: 'Personal Blog' },
     description: {
-      zh: '你现在看到的这个站点：一个从全栈脚手架演化而来的个人博客。支持中英双语、Markdown 写作、深浅主题与文章检索，记录我的笔记与想法。',
-      en: 'The site you are seeing: a personal blog that evolved from a fullstack starter. Bilingual, Markdown writing, light/dark themes and article search — a place for my notes and ideas.',
+      zh: '我的个人博客「黑巧巴笔记」：记录笔记与想法，支持中英双语、Markdown 写作、深浅主题与文章检索。技术文章与项目复盘都写在这里。',
+      en: 'My personal blog, HeiQiaoBa Notes: a place for my notes and ideas, with bilingual content, Markdown writing, light/dark themes and article search. Technical write-ups and project retrospectives live here.',
     },
     stack: ['React 18', 'Vite 5', 'Fastify 5', 'PostgreSQL 16', 'ByteMD'],
-    href: 'https://heiqiaoba-personal-site.a634086776.workers.dev/',
+    href: BLOG_URL,
     kind: 'demo',
-    detailUrl: 'https://heiqiaoba-personal-site.a634086776.workers.dev/notes/portfolio-page',
+    detailUrl: `${BLOG_URL}/notes/portfolio-page`,
     featured: true,
     accent: 'amber',
     icon: 'blog',
@@ -45,25 +46,12 @@ export const projects: Project[] = [
       en: 'A self-developed MERN employee management system covering both HR and employee sides: attendance, leave, announcements, approvals and permissions — UI and features all built from scratch.',
     },
     stack: ['React', 'Node.js', 'MongoDB', 'Express'],
-    href: 'https://heiqiaoba-ems.a634086776.workers.dev/',
+    href: EMS_URL,
     kind: 'demo',
-    detailUrl: 'https://heiqiaoba-personal-site.a634086776.workers.dev/notes/ems-project',
+    detailUrl: `${BLOG_URL}/notes/ems-project`,
     featured: true,
     accent: 'indigo',
     icon: 'ems',
-  },
-  {
-    id: 'status',
-    name: { zh: 'HeiQiaoBa Status', en: 'HeiQiaoBa Status' },
-    tagline: { zh: '服务状态页 · 施工中', en: 'Service Status · In progress' },
-    description: {
-      zh: '自托管的服务监控与状态页：实时检查博客、门户等服务的可用性，异常自动告警，并用公开页面展示运行状况。目前仍在开发中，敬请期待。',
-      en: 'A self-hosted monitoring and status page: real-time checks of the blog, portal and other services, automatic alerts, and a public page showing uptime. Still under development — stay tuned.',
-    },
-    stack: ['Node.js', 'Vue 3', 'SQLite', 'Docker'],
-    kind: 'wip',
-    accent: 'emerald',
-    icon: 'status',
   },
   {
     id: 'starter',
