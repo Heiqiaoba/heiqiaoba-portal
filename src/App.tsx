@@ -183,6 +183,7 @@ function App() {
 
         <section className="about" id="about">
           <div className="about-card">
+            <img className="about-avatar" src="/avatar.svg" alt={t('about.avatar')} width="88" height="88" />
             <p className="section-kicker">{t('about.kicker')}</p>
             <h2 className="section-title">{t('about.title')}</h2>
             <p className="about-text">{t('about.text')}</p>
