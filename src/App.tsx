@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { projects, type Project } from './data/projects';
 import { useI18n, type DictKey } from './i18n';
-import { openMail } from './lib/contact';
+import { openMail, openQQMail, TELEGRAM_URL } from './lib/contact';
 import { BLOG_URL } from './lib/sites';
 
 const THEME_KEY = 'hqb-portal-theme';
@@ -101,9 +101,17 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
 function App() {
   const [dark, setDark] = useState(getInitialTheme);
+  const [showWechat, setShowWechat] = useState(false);
   const { t, toggleLang } = useI18n();
   const featured = projects.filter((p) => p.featured);
   const rest = projects.filter((p) => !p.featured);
+
+  useEffect(() => {
+    if (!showWechat) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setShowWechat(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showWechat]);
 
   // 首屏立即应用主题，避免闪白
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -198,6 +206,18 @@ function App() {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m2 6 10 7 10-7" /></svg>
                   <span>{t('about.email')}</span>
                 </button>
+                <button className="contact-link" onClick={openQQMail} title={t('about.email.qq')}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m2 6 10 7 10-7" /></svg>
+                  <span>{t('about.email.qq')}</span>
+                </button>
+                <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" title={t('about.telegram')}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m21 3-9 7-9-7 18 18 3-18z" /><path d="m21 3-9 7-3 11" /></svg>
+                  <span>{t('about.telegram')}</span>
+                </a>
+                <button className="contact-link" onClick={() => setShowWechat(true)} title={t('about.wechat')}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.2 8L3 21l1-4.8A9 9 0 1 1 21 12z" /><path d="M8 11h.01M16 11h.01" /></svg>
+                  <span>{t('about.wechat')}</span>
+                </button>
                 <a href="https://github.com/Heiqiaoba" target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.8A5.2 5.2 0 0 0 19.1 3 4.8 4.8 0 0 0 19 0S17.8-.4 15 2a13.4 13.4 0 0 0-7 0C5.2-.4 4 0 4 0a4.8 4.8 0 0 0-.1 3A5.2 5.2 0 0 0 2.7 7.7c0 5.3 3.2 6.5 6.2 6.8A3.4 3.4 0 0 0 8 17v4" /></svg>
                   <span>{t('about.link.github')}</span>
@@ -215,6 +235,21 @@ function App() {
           </div>
         </section>
       </main>
+
+      {showWechat && (
+        <div
+          className="wechat-overlay"
+          role="presentation"
+          onMouseDown={(e) => { if (e.target === e.currentTarget) setShowWechat(false); }}
+        >
+          <div className="wechat-modal" role="dialog" aria-modal="true" aria-label={t('about.wechat.title')}>
+            <button type="button" className="wechat-close" onClick={() => setShowWechat(false)} aria-label={t('about.close')}>×</button>
+            <h3>{t('about.wechat.title')}</h3>
+            <img src="/wechat-qr-crop.png" alt={t('about.wechat.title')} className="wechat-qr" />
+            <p>{t('about.wechat.hint')}</p>
+          </div>
+        </div>
+      )}
 
       <footer className="site-footer">
         <span>{t('footer.rights')}</span>

@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { getEmail, openMail } from '../lib/contact';
+import { getEmail, getQQEmail, openMail, openQQMail, TELEGRAM_URL } from '../lib/contact';
 
 describe('contact', () => {
   it('assembles the full email address at runtime', () => {
     expect(getEmail()).toBe('a634086776@gmail.com');
+    expect(getQQEmail()).toBe('634086776@qq.com');
+    expect(TELEGRAM_URL).toBe('https://t.me/+8618883362793');
   });
 
   it('opens a mailto link on click', () => {
@@ -20,7 +22,9 @@ describe('contact', () => {
     });
     try {
       openMail();
+      openQQMail();
       expect(assigned).toContain('mailto:a634086776@gmail.com');
+      expect(assigned).toContain('mailto:634086776@qq.com');
     } finally {
       Object.defineProperty(window, 'location', { configurable: true, value: originalLocation });
     }

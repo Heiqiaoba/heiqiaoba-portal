@@ -28,6 +28,19 @@ describe('App', () => {
     expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '#about');
   });
 
+  it('exposes all contact channels including a WeChat QR modal', () => {
+    renderApp();
+    const telegram = screen.getByRole('link', { name: 'Telegram' });
+    expect(telegram).toHaveAttribute('href', 'https://t.me/+8618883362793');
+    expect(telegram).toHaveAttribute('target', '_blank');
+    expect(telegram).toHaveAttribute('rel', 'noopener noreferrer');
+    fireEvent.click(screen.getByRole('button', { name: 'WeChat QR code' }));
+    expect(screen.getByRole('dialog', { name: 'Scan to add me on WeChat' })).toBeTruthy();
+    expect(screen.getByRole('img', { name: 'Scan to add me on WeChat' })).toHaveAttribute('src', '/wechat-qr-crop.png');
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
   it('toggles theme and persists the choice', () => {
     renderApp();
     const toggle = screen.getByRole('button', { name: 'Toggle theme' });
