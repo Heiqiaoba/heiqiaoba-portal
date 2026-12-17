@@ -101,17 +101,17 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
 function App() {
   const [dark, setDark] = useState(getInitialTheme);
-  const [showWechat, setShowWechat] = useState(false);
+  const [showTelegramQr, setShowTelegramQr] = useState(false);
   const { t, toggleLang } = useI18n();
   const featured = projects.filter((p) => p.featured);
   const rest = projects.filter((p) => !p.featured);
 
   useEffect(() => {
-    if (!showWechat) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setShowWechat(false); };
+    if (!showTelegramQr) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setShowTelegramQr(false); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [showWechat]);
+  }, [showTelegramQr]);
 
   // 首屏立即应用主题，避免闪白
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -214,9 +214,9 @@ function App() {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m21 3-9 7-9-7 18 18 3-18z" /><path d="m21 3-9 7-3 11" /></svg>
                   <span>{t('about.telegram')}</span>
                 </a>
-                <button className="contact-link" onClick={() => setShowWechat(true)} title={t('about.wechat')}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.2 8L3 21l1-4.8A9 9 0 1 1 21 12z" /><path d="M8 11h.01M16 11h.01" /></svg>
-                  <span>{t('about.wechat')}</span>
+                <button className="contact-link" onClick={() => setShowTelegramQr(true)} title={t('about.telegram.qr')}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><path d="M14 14h3v3M18 18h3v3" /></svg>
+                  <span>{t('about.telegram.qr')}</span>
                 </button>
                 <a href="https://github.com/Heiqiaoba" target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.8A5.2 5.2 0 0 0 19.1 3 4.8 4.8 0 0 0 19 0S17.8-.4 15 2a13.4 13.4 0 0 0-7 0C5.2-.4 4 0 4 0a4.8 4.8 0 0 0-.1 3A5.2 5.2 0 0 0 2.7 7.7c0 5.3 3.2 6.5 6.2 6.8A3.4 3.4 0 0 0 8 17v4" /></svg>
@@ -236,17 +236,17 @@ function App() {
         </section>
       </main>
 
-      {showWechat && (
+      {showTelegramQr && (
         <div
-          className="wechat-overlay"
+          className="qr-overlay"
           role="presentation"
-          onMouseDown={(e) => { if (e.target === e.currentTarget) setShowWechat(false); }}
+          onMouseDown={(e) => { if (e.target === e.currentTarget) setShowTelegramQr(false); }}
         >
-          <div className="wechat-modal" role="dialog" aria-modal="true" aria-label={t('about.wechat.title')}>
-            <button type="button" className="wechat-close" onClick={() => setShowWechat(false)} aria-label={t('about.close')}>×</button>
-            <h3>{t('about.wechat.title')}</h3>
-            <img src="/wechat-qr-crop.png" alt={t('about.wechat.title')} className="wechat-qr" />
-            <p>{t('about.wechat.hint')}</p>
+          <div className="qr-modal" role="dialog" aria-modal="true" aria-label={t('about.telegram.qr.title')}>
+            <button type="button" className="qr-close" onClick={() => setShowTelegramQr(false)} aria-label={t('about.close')}>×</button>
+            <h3>{t('about.telegram.qr.title')}</h3>
+            <img src="/telegram-qr-crop.png" alt={t('about.telegram.qr.title')} className="qr-img" />
+            <p>{t('about.telegram.qr.hint')}</p>
           </div>
         </div>
       )}
